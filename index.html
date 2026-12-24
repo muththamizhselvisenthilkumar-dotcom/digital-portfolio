@@ -1,0 +1,810 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Muththamizh Selvi | Portfolio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+:root {
+  --bg:#f8f8ff;
+  --surface:#ffffff;
+  --surface2:#f0efff;
+  --text:#24243e;
+  --muted:#77788f;
+  --accent:#7964d9;
+  --blue:#6196e9;
+  --border:#e9e7f6;
+  --shadow:0 12px 35px rgba(76,65,140,.09);
+}
+.dark {
+  --bg:#101326;
+  --surface:#191e35;
+  --surface2:#252b48;
+  --text:#f5f4ff;
+  --muted:#b1b5cc;
+  --accent:#b6a3ff;
+  --blue:#81b4ff;
+  --border:#303652;
+  --shadow:0 12px 35px rgba(0,0,0,.2);
+}
+*{margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth}
+body{
+ background:var(--bg);color:var(--text);
+ font-family:'DM Sans',sans-serif;line-height:1.7;transition:.3s;
+}
+a{text-decoration:none;color:inherit}
+button{font-family:inherit;cursor:pointer}
+.container{width:min(1120px,90%);margin:auto}
+section{padding:90px 0;scroll-margin-top:75px}
+h1,h2,h3,h4{font-family:'Outfit',sans-serif}
+.gradient{
+ background:linear-gradient(110deg,#8c73df,#5999ec);
+ -webkit-background-clip:text;color:transparent
+}
+header{
+ position:fixed;top:0;width:100%;z-index:100;
+ background:var(--surface);border-bottom:1px solid var(--border)
+}
+nav{height:72px;display:flex;align-items:center;justify-content:space-between}
+.logo{font:800 25px Outfit;color:var(--text)}
+.logo span{color:var(--accent)}
+.nav-links{display:flex;gap:20px;align-items:center}
+.nav-links a{font-size:13px;color:var(--muted);transition:.3s}
+.nav-links a:hover{color:var(--accent)}
+.nav-actions{display:flex;gap:10px}
+.icon-btn{
+ background:var(--surface2);border:1px solid var(--border);
+ color:var(--text);padding:10px 13px;border-radius:10px
+}
+.menu-btn{display:none}
+.hero{
+ min-height:100vh;display:flex;align-items:center;
+ padding-top:110px;position:relative;overflow:hidden
+}
+.hero:before{
+ content:"";position:absolute;width:400px;height:400px;
+ background:#b8a8ff;filter:blur(140px);opacity:.24;
+ top:10%;right:-100px
+}
+.hero-grid{
+ display:grid;grid-template-columns:1.4fr .8fr;
+ align-items:center;gap:50px;position:relative
+}
+.hello{color:var(--accent);font-size:13px;font-weight:700;letter-spacing:2px}
+.hero h1{font:800 clamp(42px,6vw,68px)/1.12 Outfit;margin:18px 0}
+.hero h3{font-size:20px;color:var(--muted);font-weight:500}
+.hero p{color:var(--muted);max-width:650px;margin:20px 0 28px}
+.buttons{display:flex;gap:13px;flex-wrap:wrap}
+.btn{
+ display:inline-flex;align-items:center;justify-content:center;gap:9px;
+ padding:12px 20px;border-radius:10px;font-weight:700;font-size:14px;
+ transition:.3s;border:1px solid var(--border)
+}
+.btn-primary{background:linear-gradient(110deg,#9277e8,#6098e9);color:white;border:0}
+.btn-outline{background:var(--surface);color:var(--text)}
+.btn:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.socials{display:flex;gap:12px;margin-top:27px}
+.socials a{
+ width:42px;height:42px;border:1px solid var(--border);
+ background:var(--surface);display:grid;place-items:center;
+ border-radius:12px;color:var(--accent);transition:.3s
+}
+.socials a:hover{transform:translateY(-4px)}
+.profile-wrap{display:flex;justify-content:center}
+.profile-circle{
+ width:285px;height:285px;border-radius:50%;padding:7px;
+ background:linear-gradient(135deg,#a58eea,#72b4ee);
+ box-shadow:0 0 60px rgba(140,115,223,.2)
+}
+.profile-inner{
+ width:100%;height:100%;border-radius:50%;background:var(--surface);
+ display:grid;place-items:center;font:800 90px Outfit;color:var(--accent);
+ border:5px solid var(--bg)
+}
+.section-title{text-align:center;margin-bottom:45px}
+.section-title h2{font-size:40px;margin-bottom:8px}
+.section-title p,.muted{color:var(--muted)}
+.card{
+ background:var(--surface);border:1px solid var(--border);
+ padding:25px;border-radius:17px;box-shadow:var(--shadow);transition:.3s
+}
+.card:hover{transform:translateY(-5px);border-color:#b4a4ef}
+.about-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:22px}
+.about-text p{color:var(--muted);margin:12px 0}
+.details{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:20px}
+.detail{font-size:13px;color:var(--muted);overflow-wrap:anywhere}
+.detail strong{display:block;color:var(--text);margin-bottom:3px}
+.education-item{padding:14px 0;border-bottom:1px solid var(--border)}
+.education-item:last-child{border:0}
+.education-item p{font-size:13px;color:var(--muted)}
+.skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.skill-card h3{font-size:19px;margin-bottom:17px}
+.skill-card h3 i{color:var(--accent);margin-right:8px}
+.skill-list{display:flex;flex-wrap:wrap;gap:9px}
+.skill{background:var(--surface2);padding:7px 12px;border-radius:8px;font-size:13px}
+.projects-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:23px}
+.project-card{padding:0;overflow:hidden}
+.project-preview{
+ height:180px;display:grid;place-items:center;
+ font-size:58px;color:#7964d9;
+ background:linear-gradient(135deg,#e9e4ff,#e2efff)
+}
+.project-card:nth-child(2) .project-preview{background:linear-gradient(135deg,#dceaff,#e9e5ff);color:#5885cf}
+.project-card:nth-child(3) .project-preview{background:linear-gradient(135deg,#eee1ff,#e0edff);color:#9064cb}
+.project-card:nth-child(4) .project-preview{background:linear-gradient(135deg,#e2eaff,#dff4ff);color:#5684c8}
+.project-content{padding:23px}
+.project-content h3{font-size:22px;margin-bottom:9px}
+.project-content p{color:var(--muted);font-size:14px;min-height:83px}
+.tags{display:flex;gap:7px;flex-wrap:wrap;margin:16px 0}
+.tag{font-size:11px;padding:5px 9px;border-radius:6px;background:var(--surface2);color:var(--accent)}
+.project-links{display:flex;gap:9px;flex-wrap:wrap}
+.project-links a{
+ font-size:12px;padding:9px 13px;border-radius:8px;
+ background:var(--surface2);transition:.3s
+}
+.project-links a:hover{background:var(--accent);color:white}
+.gallery-grid,.cert-grid,.activity-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.gallery-card{padding:0;overflow:hidden}
+.gallery-card img{width:100%;height:190px;object-fit:cover;display:block}
+.gallery-card div{padding:15px}
+.upload-area{
+ margin-top:25px;padding:20px;border:1px dashed var(--accent);
+ border-radius:13px;text-align:center;color:var(--muted)
+}
+.upload-area input{margin-top:12px;max-width:100%}
+.cert-card i,.activity-card i{font-size:28px;color:var(--accent);margin-bottom:15px}
+.cert-card h3,.activity-card h3{font-size:19px;margin-bottom:8px}
+.cert-card p,.activity-card p{font-size:14px;color:var(--muted)}
+.resume-box{max-width:750px;margin:auto;text-align:center;padding:40px}
+.resume-box>i{font-size:55px;color:var(--accent);margin-bottom:18px}
+.resume-box p{color:var(--muted);margin:14px 0 23px}
+.contact-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:22px}
+.contact-info{display:grid;gap:17px}
+.contact-item{display:flex;gap:13px;align-items:center}
+.contact-item i{
+ width:43px;height:43px;display:grid;place-items:center;
+ background:var(--surface2);border-radius:11px;color:var(--accent)
+}
+.contact-item small{display:block;color:var(--muted)}
+.contact-item strong{font-size:13px;overflow-wrap:anywhere}
+form{display:grid;gap:13px}
+input,textarea{
+ width:100%;padding:13px;border-radius:9px;
+ background:var(--bg);border:1px solid var(--border);
+ color:var(--text);font:14px 'DM Sans';outline:none
+}
+input:focus,textarea:focus{border-color:var(--accent)}
+textarea{min-height:125px;resize:vertical}
+footer{border-top:1px solid var(--border);padding:27px 0;text-align:center;color:var(--muted);font-size:13px}
+footer a{color:var(--accent)}
+.reveal{opacity:0;transform:translateY(20px);transition:.7s}
+.reveal.show{opacity:1;transform:translateY(0)}
+
+/* Task manager demo */
+.task-page{
+ min-height:100vh;background:var(--bg);padding:110px 0 60px;
+}
+.task-app{max-width:760px;margin:auto}
+.task-header{text-align:center;margin-bottom:28px}
+.task-header h1{font-size:38px}
+.task-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:18px}
+.stat{text-align:center;background:var(--surface2);padding:17px;border-radius:12px}
+.stat strong{font:700 27px Outfit;color:var(--accent);display:block}
+.stat span{font-size:12px;color:var(--muted)}
+.task-form{display:grid;grid-template-columns:1fr auto;gap:10px;margin-bottom:18px}
+.task-form button{border:0}
+.task-toolbar{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:18px}
+.filter-btn{
+ background:var(--surface2);color:var(--text);
+ border:1px solid var(--border);padding:8px 14px;border-radius:8px
+}
+.filter-btn.active{background:var(--accent);color:white}
+.task-list{display:grid;gap:10px}
+.task-item{
+ display:flex;align-items:center;gap:12px;
+ background:var(--surface);border:1px solid var(--border);
+ border-radius:12px;padding:14px
+}
+.task-item input[type=checkbox]{width:18px;height:18px;accent-color:var(--accent)}
+.task-label{flex:1;overflow-wrap:anywhere}
+.task-item.done .task-label{text-decoration:line-through;color:var(--muted)}
+.task-item small{display:block;color:var(--muted);font-size:11px}
+.task-actions{display:flex;gap:7px}
+.task-actions button{
+ background:var(--surface2);color:var(--text);
+ border:0;padding:8px 10px;border-radius:7px
+}
+.empty{text-align:center;padding:35px;color:var(--muted)}
+.hidden{display:none!important}
+
+@media(max-width:900px){
+ .nav-links{
+  display:none;position:absolute;top:72px;left:0;width:100%;
+  padding:22px;background:var(--surface);flex-direction:column;
+  align-items:flex-start;border-bottom:1px solid var(--border)
+ }
+ .nav-links.open{display:flex}
+ .menu-btn{display:inline-block}
+ .hero-grid{grid-template-columns:1fr;text-align:center}
+ .hero p{margin:20px auto 28px}
+ .buttons,.socials{justify-content:center}
+ .profile-wrap{grid-row:1}
+ .profile-circle{width:210px;height:210px}
+ .profile-inner{font-size:65px}
+ .about-grid,.contact-grid{grid-template-columns:1fr}
+ .skills-grid{grid-template-columns:repeat(2,1fr)}
+ .gallery-grid,.cert-grid,.activity-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:580px){
+ section{padding:70px 0}
+ .skills-grid,.projects-grid,.gallery-grid,.cert-grid,.activity-grid{grid-template-columns:1fr}
+ .details{grid-template-columns:1fr}
+ .hero h1{font-size:43px}
+ .section-title h2{font-size:32px}
+ .task-form{grid-template-columns:1fr}
+ .task-stats{gap:7px}
+ .stat{padding:12px 5px}
+}
+</style>
+</head>
+
+<body>
+
+<header id="mainHeader">
+ <div class="container">
+  <nav>
+   <a href="#home" class="logo">Muththamizh<span>.</span></a>
+   <div class="nav-links" id="navLinks">
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#certifications">Certifications</a>
+    <a href="#resume">Resume</a>
+    <a href="#contact">Contact</a>
+   </div>
+   <div class="nav-actions">
+    <button class="icon-btn" id="themeBtn" aria-label="Change theme"><i class="fas fa-moon"></i></button>
+    <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open menu"><i class="fas fa-bars"></i></button>
+   </div>
+  </nav>
+ </div>
+</header>
+
+<main id="portfolio">
+
+<section class="hero" id="home">
+ <div class="container hero-grid">
+  <div class="reveal">
+   <div class="hello">Welcome to my portfolio</div>
+   <h1>Hi, I'm <span class="gradient">Muththamizh Selvi</span></h1>
+   <h3>Aspiring Software Developer | B.E. CSE Student</h3>
+   <p>
+    I'm a Computer Science and Engineering student passionate about
+    programming, web development and emerging technologies.
+    I enjoy solving problems, building applications and continuously
+    improving my technical skills through hands-on learning.
+   </p>
+   <div class="buttons">
+    <a href="#projects" class="btn btn-primary">View My Projects <i class="fas fa-arrow-right"></i></a>
+    <a href="resume.pdf" download class="btn btn-outline"><i class="fas fa-download"></i> Download Resume</a>
+   </div>
+   <div class="socials">
+    <a href="mailto:muththamizhselvisenthilkumar@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
+    <a href="tel:+919566873502" aria-label="Phone"><i class="fas fa-phone"></i></a>
+   </div>
+  </div>
+  <div class="profile-wrap reveal">
+   <div class="profile-circle"><div class="profile-inner">MS</div></div>
+  </div>
+ </div>
+</section>
+
+<section id="about">
+ <div class="container">
+  <div class="section-title reveal">
+   <h2>About <span class="gradient">Me</span></h2>
+   <p>Get to know about my education and interests.</p>
+  </div>
+  <div class="about-grid">
+   <div class="card about-text reveal">
+    <h3>Who Am I?</h3>
+    <p>
+     I am Muththamizh Selvi K S, a Computer Science and Engineering
+     undergraduate at Prathyusha Engineering College.
+    </p>
+    <p>
+     I am interested in Python programming, web development,
+     software development and emerging technologies. I enjoy learning
+     new concepts and applying my knowledge through practical projects.
+    </p>
+    <p>
+     My goal is to strengthen my technical knowledge and become
+     a successful software developer.
+    </p>
+    <div class="details">
+     <div class="detail"><strong>Name</strong>Muththamizh Selvi K S</div>
+     <div class="detail"><strong>Department</strong>B.E. CSE</div>
+     <div class="detail"><strong>Phone</strong>+91 9566873502</div>
+     <div class="detail"><strong>Email</strong>muththamizhselvisenthilkumar@gmail.com</div>
+     <div class="detail"><strong>College</strong>Prathyusha Engineering College</div>
+     <div class="detail"><strong>Location</strong>Tamil Nadu, India</div>
+    </div>
+   </div>
+   <div class="card reveal">
+    <h3><i class="fas fa-graduation-cap gradient"></i> Education</h3>
+    <div class="education-item">
+     <h4>B.E. Computer Science and Engineering</h4>
+     <p>Prathyusha Engineering College</p>
+     <p>Currently Pursuing</p>
+    </div>
+    <div class="education-item">
+     <h4>Higher Secondary Education</h4>
+     <p>Update your school and percentage here.</p>
+    </div>
+    <div class="education-item">
+     <h4>Career Goal</h4>
+     <p>Aspiring Software Developer</p>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="skills">
+ <div class="container">
+  <div class="section-title reveal">
+   <h2>Technical <span class="gradient">Skills</span></h2>
+   <p>Technologies and tools I work with and learn.</p>
+  </div>
+  <div class="skills-grid">
+   <div class="card skill-card reveal">
+    <h3><i class="fas fa-code"></i> Programming</h3>
+    <div class="skill-list"><span class="skill">Python</span><span class="skill">Java</span><span class="skill">C</span></div>
+   </div>
+   <div class="card skill-card reveal">
+    <h3><i class="fas fa-globe"></i> Web Technologies</h3>
+    <div class="skill-list"><span class="skill">HTML</span><span class="skill">CSS</span><span class="skill">JavaScript</span><span class="skill">React</span><span class="skill">Node.js</span></div>
+   </div>
+   <div class="card skill-card reveal">
+    <h3><i class="fas fa-database"></i> Database</h3>
+    <div class="skill-list"><span class="skill">MySQL</span><span class="skill">MongoDB</span></div>
+   </div>
+   <div class="card skill-card reveal">
+    <h3><i class="fas fa-laptop-code"></i> Tools</h3>
+    <div class="skill-list"><span class="skill">VS Code</span><span class="skill">Git</span><span class="skill">GitHub</span><span class="skill">Vite</span><span class="skill">Render</span><span class="skill">Vercel</span></div>
+   </div>
+   <div class="card skill-card reveal">
+    <h3><i class="fas fa-brain"></i> Core Competencies</h3>
+    <div class="skill-list"><span class="skill">Problem Solving</span><span class="skill">Analytical Thinking</span><span class="skill">Quick Learning</span><span class="skill">Adaptability</span><span class="skill">Team Collaboration</span></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="projects">
+ <div class="container">
+  <div class="section-title reveal">
+   <h2>My <span class="gradient">Projects</span></h2>
+   <p>Explore my practical software development projects.</p>
+  </div>
+  <div class="projects-grid">
+
+   <article class="card project-card reveal">
+    <div class="project-preview"><i class="fas fa-wallet"></i></div>
+    <div class="project-content">
+     <h3>Income Expense Tracker</h3>
+     <p>A responsive application to manage income and expenses, filter transactions and view automatically calculated balance summaries.</p>
+     <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">LocalStorage</span></div>
+     <div class="project-links">
+      <a href="https://github.com/Archana3112-code/Personal-Income-Expense-Tracker" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> GitHub</a>
+      <a href="https://archana3112-code.github.io/Personal-Income-Expense-Tracker/" target="_blank" rel="noopener noreferrer"><i class="fas fa-external-link-alt"></i> Live Demo</a>
+     </div>
+    </div>
+   </article>
+
+   <article class="card project-card reveal">
+    <div class="project-preview"><i class="fas fa-store"></i></div>
+    <div class="project-content">
+     <h3>E-Commerce Storefront</h3>
+     <p>A responsive React storefront with product search, filters, shopping cart, wishlist and simulated checkout.</p>
+     <div class="tags"><span class="tag">React</span><span class="tag">Vite</span><span class="tag">React Router</span><span class="tag">Context API</span></div>
+     <div class="project-links">
+      <a href="https://github.com/Archana3112-code/e-commerce" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> GitHub</a>
+      <a href="https://e-commerce-nine-mu-60.vercel.app/" target="_blank" rel="noopener noreferrer"><i class="fas fa-external-link-alt"></i> Live Demo</a>
+     </div>
+    </div>
+   </article>
+
+   <article class="card project-card reveal">
+    <div class="project-preview"><i class="fas fa-hands-helping"></i></div>
+    <div class="project-content">
+     <h3>Women Support & Awareness Portal</h3>
+     <p>A web portal designed to provide women-focused support and awareness resources with a website interface and feedback feature.</p>
+     <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">Node.js</span><span class="tag">MongoDB</span></div>
+     <div class="project-links">
+      <a href="https://women-support-and-awareness-portal-iota.vercel.app/" target="_blank" rel="noopener noreferrer"><i class="fas fa-external-link-alt"></i> Live Demo</a>
+     </div>
+    </div>
+   </article>
+
+   <article class="card project-card reveal">
+    <div class="project-preview"><i class="fas fa-list-check"></i></div>
+    <div class="project-content">
+     <h3>Task Management System</h3>
+     <p>A simple interactive task management application to organize daily activities, track progress and manage completed tasks.</p>
+     <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">LocalStorage</span></div>
+     <div class="project-links">
+      <a href="#task-demo" class="btn btn-primary" onclick="showTaskDemo()"><i class="fas fa-external-link-alt"></i> Live Demo</a>
+     </div>
+    </div>
+   </article>
+
+  </div>
+ </div>
+</section>
+
+<section id="gallery">
+ <div class="container">
+  <div class="section-title reveal">
+   <h2>Project <span class="gradient">Gallery</span></h2>
+   <p>Showcase screenshots of your completed projects.</p>
+  </div>
+  <div class="gallery-grid" id="galleryGrid">
+   <div class="card gallery-card"><div><h3>Income Expense Tracker</h3><p class="muted">Project preview</p></div></div>
+   <div class="card gallery-card"><div><h3>E-Commerce Storefront</h3><p class="muted">Project preview</p></div></div>
+   <div class="card gallery-card"><div><h3>Women Support Portal</h3><p class="muted">Project preview</p></div></div>
+  </div>
+  <div class="upload-area">
+   <p><i class="fas fa-cloud-upload-alt"></i> Upload your project screenshots</p>
+   <input type="file" id="galleryUpload" accept="image/*" multiple>
+   <p style="font-size:12px;margin-top:8px">For permanent publishing, add image files to your website folder.</p>
+  </div>
+ </div>
+</section>
+
+<section id="certifications">
+ <div class="container">
+  <div class="section-title reveal">
+   <h2>Certifications & <span class="gradient">Training</span></h2>
+   <p>My learning and development journey.</p>
+  </div>
+  <div class="cert-grid">
+   <div class="card cert-card reveal">
+    <i class="fas fa-certificate"></i>
+    <h3>Learnathon – ITC Academy</h3>
+    <p>Successfully completed 11 certified courses through Learnathon.</p>
+   </div>
+   <div class="card cert-card reveal">
+    <i class="fas fa-laptop-code"></i>
+    <h3>Full Stack Development</h3>
+    <p>30 Days Master Class</p><p>Novitech R&D Pvt. Ltd.</p><p>February – March 2026</p>
+   </div>
+  </div>
+  <div class="upload-area">
+   <p>Upload your certificate images</p>
+   <input type="file" id="certificateUpload" accept="image/*" multiple>
+   <div class="gallery-grid" id="certificateGallery" style="margin-top:20px"></div>
+  </div>
+ </div>
+</section>
+
+<section id="activities">
+ <div class="container">
+  <div class="section-title reveal">
+   <h2>Additional <span class="gradient">Activities</span></h2>
+   <p>Experiences beyond academics.</p>
+  </div>
+  <div class="activity-grid">
+   <div class="card activity-card reveal"><i class="fas fa-code"></i><h3>Full Stack Development</h3><p>Completed training from Novitech.</p></div>
+   <div class="card activity-card reveal"><i class="fas fa-trophy"></i><h3>National-Level Hackathon</h3><p>Participated in a National-Level Hackathon.</p></div>
+   <div class="card activity-card reveal"><i class="fas fa-users"></i><h3>Technical Webinars</h3><p>Attended webinars on Deep Learning and Business Analytics.</p></div>
+  </div>
+ </div>
+</section>
+
+<section id="resume">
+ <div class="container">
+  <div class="section-title reveal"><h2>My <span class="gradient">Resume</span></h2><p>Explore my professional profile.</p></div>
+  <div class="card resume-box reveal">
+   <i class="fas fa-file-pdf"></i>
+   <h3>My Professional Resume</h3>
+   <p>View or download my resume to learn more about my education, technical skills and projects.</p>
+   <div class="buttons" style="justify-content:center">
+    <a href="resume.pdf" target="_blank" class="btn btn-outline"><i class="fas fa-eye"></i> View Resume</a>
+    <a href="resume.pdf" download class="btn btn-primary"><i class="fas fa-download"></i> Download PDF</a>
+   </div>
+   <p style="font-size:12px">Place your actual PDF in this folder and name it resume.pdf.</p>
+  </div>
+ </div>
+</section>
+
+<section id="contact">
+ <div class="container">
+  <div class="section-title reveal"><h2>Get In <span class="gradient">Touch</span></h2><p>Feel free to contact me.</p></div>
+  <div class="contact-grid">
+   <div class="card contact-info reveal">
+    <div class="contact-item"><i class="fas fa-envelope"></i><div><small>Email</small><strong>muththamizhselvisenthilkumar@gmail.com</strong></div></div>
+    <div class="contact-item"><i class="fas fa-phone"></i><div><small>Phone</small><strong>+91 9566873502</strong></div></div>
+    <div class="contact-item"><i class="fas fa-map-marker-alt"></i><div><small>Location</small><strong>Tamil Nadu, India</strong></div></div>
+    <a class="btn btn-outline" href="mailto:muththamizhselvisenthilkumar@gmail.com"><i class="fas fa-paper-plane"></i> Email Me</a>
+    <a class="btn btn-outline" href="tel:+919566873502"><i class="fas fa-phone"></i> Call Me</a>
+   </div>
+   <div class="card reveal">
+    <h3 style="margin-bottom:18px">Send a Message</h3>
+    <form id="contactForm">
+     <input type="text" id="contactName" placeholder="Your Name" minlength="2" required>
+     <input type="email" id="contactEmail" placeholder="Your Email Address" required>
+     <textarea id="contactMessage" placeholder="Your Message" minlength="5" required></textarea>
+     <button type="submit" class="btn btn-primary">Send Message <i class="fas fa-paper-plane"></i></button>
+    </form>
+   </div>
+  </div>
+ </div>
+</section>
+</main>
+
+<!-- TASK MANAGEMENT LIVE DEMO -->
+<section id="task-demo" class="task-page hidden">
+ <div class="container">
+  <div class="task-app">
+   <div class="task-header">
+    <p class="hello">INTERACTIVE PROJECT DEMO</p>
+    <h1>Task <span class="gradient">Management</span></h1>
+    <p class="muted">Organize your work. Stay productive.</p>
+    <button class="btn btn-outline" onclick="closeTaskDemo()" style="margin-top:15px">
+     <i class="fas fa-arrow-left"></i> Back to Portfolio
+    </button>
+   </div>
+
+   <div class="task-stats">
+    <div class="stat"><strong id="totalCount">0</strong><span>Total Tasks</span></div>
+    <div class="stat"><strong id="pendingCount">0</strong><span>Pending</span></div>
+    <div class="stat"><strong id="completedCount">0</strong><span>Completed</span></div>
+   </div>
+
+   <div class="card">
+    <h3 style="margin-bottom:15px">Add a New Task</h3>
+    <form id="taskForm" class="task-form">
+     <input type="text" id="taskInput" placeholder="Enter your task..." maxlength="100" required>
+     <button type="submit" class="btn btn-primary"><i class="fas fa-plus"></i> Add Task</button>
+    </form>
+
+    <div class="task-toolbar">
+     <button class="filter-btn active" data-filter="all">All</button>
+     <button class="filter-btn" data-filter="pending">Pending</button>
+     <button class="filter-btn" data-filter="completed">Completed</button>
+     <button class="filter-btn" id="clearCompleted">Clear Completed</button>
+    </div>
+
+    <div id="taskList" class="task-list"></div>
+   </div>
+   <p class="muted" style="text-align:center;margin-top:17px;font-size:12px">
+    Tasks are saved in your browser using LocalStorage.
+   </p>
+  </div>
+ </div>
+</section>
+
+<footer>
+ <div class="container">
+  <p>Designed and Developed by <a href="#home">Muththamizh Selvi K S</a></p>
+  <p style="margin-top:6px">© <span id="year"></span> Muththamizh Selvi. All Rights Reserved.</p>
+ </div>
+</footer>
+
+<script>
+// THEME
+const themeBtn=document.getElementById("themeBtn");
+function setTheme(theme){
+ document.body.classList.toggle("dark",theme==="dark");
+ themeBtn.innerHTML=theme==="dark"
+ ?'<i class="fas fa-sun"></i>'
+ :'<i class="fas fa-moon"></i>';
+ localStorage.setItem("portfolioTheme",theme);
+}
+setTheme(localStorage.getItem("portfolioTheme")||"light");
+themeBtn.addEventListener("click",()=>{
+ setTheme(document.body.classList.contains("dark")?"light":"dark");
+});
+
+// NAVIGATION
+const navLinks=document.getElementById("navLinks");
+document.getElementById("menuBtn").onclick=()=>navLinks.classList.toggle("open");
+document.querySelectorAll(".nav-links a").forEach(a=>{
+ a.addEventListener("click",()=>navLinks.classList.remove("open"));
+});
+
+// REVEAL ANIMATION
+const observer=new IntersectionObserver(entries=>{
+ entries.forEach(entry=>{
+  if(entry.isIntersecting) entry.target.classList.add("show");
+ });
+},{threshold:.1});
+document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
+
+document.getElementById("year").textContent=new Date().getFullYear();
+
+// GALLERY UPLOAD
+function handleImageUpload(inputId,containerId){
+ document.getElementById(inputId).addEventListener("change",event=>{
+  Array.from(event.target.files).forEach(file=>{
+   if(!file.type.startsWith("image/"))return;
+   const reader=new FileReader();
+   reader.onload=e=>{
+    const card=document.createElement("div");
+    card.className="card gallery-card";
+    const img=document.createElement("img");
+    img.src=e.target.result;
+    img.alt=file.name;
+    const caption=document.createElement("div");
+    caption.textContent=file.name;
+    card.append(img,caption);
+    document.getElementById(containerId).append(card);
+   };
+   reader.readAsDataURL(file);
+  });
+ });
+}
+handleImageUpload("galleryUpload","galleryGrid");
+handleImageUpload("certificateUpload","certificateGallery");
+
+// CONTACT FORM
+document.getElementById("contactForm").addEventListener("submit",e=>{
+ e.preventDefault();
+ const name=document.getElementById("contactName").value.trim();
+ const email=document.getElementById("contactEmail").value.trim();
+ const message=document.getElementById("contactMessage").value.trim();
+ if(name.length<2||message.length<5){
+  alert("Please enter valid details.");
+  return;
+ }
+ const subject=encodeURIComponent("Portfolio Contact from "+name);
+ const body=encodeURIComponent("Name: "+name+"\nEmail: "+email+"\n\nMessage:\n"+message);
+ location.href="mailto:muththamizhselvisenthilkumar@gmail.com?subject="+subject+"&body="+body;
+});
+
+// TASK DEMO NAVIGATION
+function showTaskDemo(){
+ document.getElementById("portfolio").classList.add("hidden");
+ document.getElementById("mainHeader").classList.add("hidden");
+ document.querySelector("footer").classList.add("hidden");
+ document.getElementById("task-demo").classList.remove("hidden");
+ window.scrollTo(0,0);
+ renderTasks();
+}
+function closeTaskDemo(){
+ document.getElementById("task-demo").classList.add("hidden");
+ document.getElementById("portfolio").classList.remove("hidden");
+ document.getElementById("mainHeader").classList.remove("hidden");
+ document.querySelector("footer").classList.remove("hidden");
+ history.replaceState(null,"",location.pathname+location.search);
+ window.scrollTo(0,document.getElementById("projects").offsetTop-70);
+}
+
+// TASK MANAGER
+let tasks=JSON.parse(localStorage.getItem("myPortfolioTasks")||"[]");
+let currentFilter="all";
+
+function saveTasks(){
+ localStorage.setItem("myPortfolioTasks",JSON.stringify(tasks));
+ renderTasks();
+}
+
+function renderTasks(){
+ const list=document.getElementById("taskList");
+ list.innerHTML="";
+ const completed=tasks.filter(t=>t.done).length;
+ document.getElementById("totalCount").textContent=tasks.length;
+ document.getElementById("pendingCount").textContent=tasks.length-completed;
+ document.getElementById("completedCount").textContent=completed;
+
+ let visible=tasks.filter(t=>{
+  if(currentFilter==="pending")return !t.done;
+  if(currentFilter==="completed")return t.done;
+  return true;
+ });
+
+ if(visible.length===0){
+  list.innerHTML='<div class="empty"><i class="fas fa-clipboard-list" style="font-size:32px"></i><p style="margin-top:10px">No tasks here. Add a new task!</p></div>';
+  return;
+ }
+
+ visible.forEach(task=>{
+  const item=document.createElement("div");
+  item.className="task-item"+(task.done?" done":"");
+
+  const checkbox=document.createElement("input");
+  checkbox.type="checkbox";
+  checkbox.checked=task.done;
+  checkbox.setAttribute("aria-label","Mark task completed");
+  checkbox.onchange=()=>{
+   task.done=checkbox.checked;
+   saveTasks();
+  };
+
+  const label=document.createElement("div");
+  label.className="task-label";
+  label.textContent=task.text;
+  const date=document.createElement("small");
+  date.textContent="Created: "+task.date;
+  label.append(date);
+
+  const actions=document.createElement("div");
+  actions.className="task-actions";
+
+  const edit=document.createElement("button");
+  edit.innerHTML='<i class="fas fa-pen"></i>';
+  edit.title="Edit task";
+  edit.onclick=()=>{
+   const updated=prompt("Edit your task:",task.text);
+   if(updated===null)return;
+   if(!updated.trim()){
+    alert("Task cannot be empty.");
+    return;
+   }
+   task.text=updated.trim();
+   saveTasks();
+  };
+
+  const del=document.createElement("button");
+  del.innerHTML='<i class="fas fa-trash"></i>';
+  del.title="Delete task";
+  del.onclick=()=>{
+   if(confirm("Delete this task?")){
+    tasks=tasks.filter(t=>t.id!==task.id);
+    saveTasks();
+   }
+  };
+
+  actions.append(edit,del);
+  item.append(checkbox,label,actions);
+  list.append(item);
+ });
+}
+
+document.getElementById("taskForm").addEventListener("submit",e=>{
+ e.preventDefault();
+ const input=document.getElementById("taskInput");
+ const text=input.value.trim();
+ if(!text)return;
+ tasks.unshift({
+  id:Date.now(),
+  text:text,
+  done:false,
+  date:new Date().toLocaleDateString()
+ });
+ input.value="";
+ saveTasks();
+ input.focus();
+});
+
+document.querySelectorAll(".filter-btn[data-filter]").forEach(btn=>{
+ btn.onclick=()=>{
+  currentFilter=btn.dataset.filter;
+  document.querySelectorAll(".filter-btn[data-filter]").forEach(b=>b.classList.remove("active"));
+  btn.classList.add("active");
+  renderTasks();
+ };
+});
+
+document.getElementById("clearCompleted").onclick=()=>{
+ if(!tasks.some(t=>t.done)){
+  alert("No completed tasks to clear.");
+  return;
+ }
+ if(confirm("Clear all completed tasks?")){
+  tasks=tasks.filter(t=>!t.done);
+  saveTasks();
+ }
+};
+
+</script>
+</body>
+</html>
